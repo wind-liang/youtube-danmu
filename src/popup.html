@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>YouTube Danmu Replay</title>
+    <link rel="stylesheet" href="./popup.css">
+  </head>
+  <body>
+    <main class="popup">
+      <header class="header">
+        <h1>弹幕回放</h1>
+        <label class="switch" title="显示或隐藏弹幕">
+          <input id="enabled" type="checkbox">
+          <span></span>
+        </label>
+      </header>
+
+      <section class="fields">
+        <label class="field">
+          <span>字号</span>
+          <input id="fontSize" type="range" min="14" max="42" step="1">
+          <output id="fontSizeValue"></output>
+        </label>
+
+        <label class="field">
+          <span>透明</span>
+          <input id="opacity" type="range" min="0.2" max="1" step="0.05">
+          <output id="opacityValue"></output>
+        </label>
+
+        <label class="field">
+          <span>时长</span>
+          <input id="duration" type="range" min="4" max="16" step="0.5">
+          <output id="durationValue"></output>
+        </label>
+
+        <label class="field">
+          <span>密度</span>
+          <input id="density" type="range" min="0.2" max="1" step="0.05">
+          <output id="densityValue"></output>
+        </label>
+      </section>
+
+      <section class="checks">
+        <label><input id="showAuthor" type="checkbox">显示昵称</label>
+        <label><input id="showPaid" type="checkbox">显示醒目留言</label>
+      </section>
+
+      <p id="status" class="status">打开 YouTube 直播回放页后自动显示。</p>
+    </main>
+    <script src="./popup.js"></script>
+  </body>
+</html>
