@@ -94,18 +94,22 @@
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  pointer-events: auto;
+  pointer-events: none;
   opacity: 0;
+  visibility: hidden;
   transform: translateY(-4px);
-  transition: opacity 160ms ease, transform 160ms ease;
+  transition: opacity 160ms ease, transform 160ms ease, visibility 0s linear 160ms;
 }
 
-.html5-video-player:hover .ydm-toolbar,
+.html5-video-player:not(.ytp-autohide) .ydm-toolbar,
+.ydm-host.is-paused .ydm-toolbar,
 .ydm-toolbar:focus-within,
-.ydm-toolbar.is-open,
-.ydm-toolbar.has-status {
+.ydm-toolbar.is-open {
+  pointer-events: auto;
   opacity: 1;
+  visibility: visible;
   transform: translateY(0);
+  transition-delay: 0s;
 }
 
 .ydm-pill,
@@ -215,14 +219,18 @@
   line-height: 1.35;
   pointer-events: none;
   opacity: 0;
+  visibility: hidden;
   transform: translateY(-4px);
-  transition: opacity 160ms ease, transform 160ms ease;
+  transition: opacity 160ms ease, transform 160ms ease, visibility 0s linear 160ms;
   backdrop-filter: blur(12px);
 }
 
-.ydm-status.is-visible {
+.html5-video-player:not(.ytp-autohide) .ydm-status.is-visible,
+.ydm-host.is-paused .ydm-status.is-visible {
   opacity: 1;
+  visibility: visible;
   transform: translateY(0);
+  transition-delay: 0s;
 }
 
 @keyframes ydm-scroll {

@@ -18,7 +18,8 @@
   const SEEK_THRESHOLD_MS = 2500;
   const DISPATCH_LOOKAHEAD_MS = 180;
   const BUFFER_REQUEST_INTERVAL_MS = 700;
-  const STATUS_UPDATE_INTERVAL_MS = 1200;
+  const STATUS_UPDATE_INTERVAL_MS = 4500;
+  const TIMELINE_STATUS_TIMEOUT_MS = 1800;
   const CHAT_FRAME_MESSAGE_DEDUPE_MS = 90_000;
 
   let app = null;
@@ -692,13 +693,11 @@
       clearTimeout(this.statusTimer);
       this.status.textContent = text;
       this.status.classList.toggle("is-visible", Boolean(text));
-      this.toolbar?.classList.toggle("has-status", Boolean(text));
 
       if (timeoutMs > 0) {
         this.statusTimer = setTimeout(() => {
           this.status.textContent = "";
           this.status.classList.remove("is-visible");
-          this.toolbar?.classList.remove("has-status");
         }, timeoutMs);
       }
     }
@@ -718,7 +717,8 @@
       if (now - this.lastStatusAt < STATUS_UPDATE_INTERVAL_MS) return;
       this.lastStatusAt = now;
       this.setStatus(
-        `已缓冲 ${this.stats.loaded} 条，聊天时间线追到 ${formatTime(this.stats.loadedThroughMs || 0)} / 当前 ${formatTime(currentTimeMs)}。`
+        `已缓冲 ${this.stats.loaded} 条，聊天时间线追到 ${formatTime(this.stats.loadedThroughMs || 0)} / 当前 ${formatTime(currentTimeMs)}。`,
+        TIMELINE_STATUS_TIMEOUT_MS
       );
     }
 
